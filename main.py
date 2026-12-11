@@ -11,7 +11,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 199, len(LINE)
+    # Gate: one plain-text line, 1-199 characters, no surrounding whitespace.
+    if not 1 <= len(LINE) <= 199 or LINE.strip() != LINE or "\n" in LINE:
+        raise ValueError(f"invalid entry line: {len(LINE)} chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
